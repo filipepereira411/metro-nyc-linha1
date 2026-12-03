@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulador de uma carruagem da Linha 1 do metro de Nova Iorque, vista por cima (viaduto) e por baixo (túnel).">
+  <title>Linha 1 · NYC por cima e por baixo</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="cabecalho">
+      <div class="marca">
+        <span class="bola-linha" aria-hidden="true">1</span>
+        <div>
+          <h1>NYC · Linha 1</h1>
+          <p>Broadway–Seventh Avenue Local · por cima e por baixo</p>
+        </div>
+      </div>
+      <div class="relogio" aria-label="Hora simulada">
+        <span class="relogio-label">HORA</span>
+        <strong id="relogio">08:00:00</strong>
+      </div>
+    </header>
+
+    <main class="grelha">
+      <section class="palco" aria-label="Vista sincronizada do viaduto e do túnel">
+        <div class="barra-vista">
+          <span class="etiqueta">VISTA</span>
+          <div class="segmentado pequeno" role="group" aria-label="Vista">
+            <button type="button" data-vista="ambos" class="ativo">Ambas</button>
+            <button type="button" data-vista="cima">Por cima</button>
+            <button type="button" data-vista="baixo">Por baixo</button>
+          </div>
+        </div>
+
+        <div class="cena-geral" id="cenaGeral">
+          <div class="panorama cima" id="panoramaCima">
+            <div class="ceu"></div>
+            <div class="predios" id="predios" aria-hidden="true"></div>
+            <div class="cena-estacoes" id="estacoesCima" aria-hidden="true"></div>
+            <div class="via via-elevada"></div>
+            <div class="estrutura-elevada"></div>
+            <div class="comboio" id="comboioCima" aria-hidden="true"></div>
+            <span class="etiqueta-pano">POR CIMA · VIADUTO E RUA</span>
+          </div>
+
+          <div class="linha-rua"><span>NÍVEL DA RUA</span></div>
+
+          <div class="panorama baixo" id="panoramaBaixo">
+            <div class="parede-tunel" aria-hidden="true"></div>
+            <div class="canoes" aria-hidden="true"></div>
+            <div class="cena-estacoes" id="estacoesBaixo" aria-hidden="true"></div>
+            <div class="via via-subterranea"></div>
+            <div class="comboio" id="comboioBaixo" aria-hidden="true"></div>
+            <span class="etiqueta-pano">POR BAIXO · TÚNEL</span>
+          </div>
+        </div>
+
+        <div class="rodape-palco">
+          <span class="ponto-zona" id="pontoZona"></span>
+          <span id="zonaAtual">Zona: subterrânea</span>
+          <span class="separador">·</span>
+          <span id="estadoPortas">PORTAS ABERTAS</span>
+        </div>
+      </section>
+
+      <aside class="painel">
+        <section class="cartao">
+          <h2>Serviço</h2>
+          <p class="etiqueta">ESTAÇÃO ATUAL</p>
+          <p class="valor-grande" id="estacaoAtual">South Ferry–Whitehall St</p>
+          <p class="etiqueta">PRÓXIMA PARAGEM</p>
+          <p class="valor" id="proximaEstacao">Wall St</p>
+
+          <div class="medidores">
+            <div>
+              <span class="etiqueta">VELOCIDADE</span>
+              <strong id="velocidade">0 <small>km/h</small></strong>
+            </div>
+            <div>
+              <span class="etiqueta">PASSAGEIROS</span>
+              <strong id="passageiros">42 <small>/ 190</small></strong>
+            </div>
+            <div>
+              <span class="etiqueta">FASE</span>
+              <strong id="fase">Em estação</strong>
+            </div>
+            <div>
+              <span class="etiqueta">DIST. À PARAGEM</span>
+              <strong id="distancia">0 <small>m</small></strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="cartao">
+          <h2>Controlos</h2>
+          <div class="botoes">
+            <button type="button" id="botaoPlay" class="botao primario">▶ Iniciar</button>
+            <button type="button" id="botaoProxima" class="botao">⏭ Próxima estação</button>
+          </div>
+          <div class="campo">
+            <span class="etiqueta">VELOCIDADE DA SIMULAÇÃO</span>
+            <div class="segmentado" role="group" aria-label="Velocidade da simulação">
+              <button type="button" data-fator="0.5">0,5×</button>
+              <button type="button" data-fator="1" class="ativo">1×</button>
+              <button type="button" data-fator="2">2×</button>
+              <button type="button" data-fator="4">4×</button>
+            </div>
+          </div>
+          <label class="alternador">
+            <input type="checkbox" id="som">
+            <span>Som das portas</span>
+          </label>
+          <p class="dica">Atalhos: <kbd>Espaço</kbd> iniciar/pausar · <kbd>N</kbd> próxima · <kbd>+</kbd>/<kbd>−</kbd> velocidade</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="cartao rota-cartao">
+      <div class="cabecalho-secao">
+        <h2>Percurso</h2>
+        <span class="etiqueta" id="progressoTexto">Estação 1 de 18</span>
+      </div>
+      <div class="barra"><div class="barra-preenchimento" id="barraPreenchimento"></div></div>
+      <div class="pontos" id="pontos"></div>
+    </section>
+
+    <section class="cartao registo-cartao">
+      <div class="cabecalho-secao">
+        <h2>Registo de eventos</h2>
+        <button type="button" id="botaoLimpar" class="botao ligado">Limpar</button>
+      </div>
+      <ol class="registo" id="registo" aria-live="polite"></ol>
+    </section>
+
+    <footer>
+      <p>Simulação demonstrativa com distâncias simplificadas. A Linha 1 é subterrânea em Manhattan e elevada no Bronx, após a travessia do rio Harlem.</p>
+    </footer>
+  </div>
+</body>
+</html>
